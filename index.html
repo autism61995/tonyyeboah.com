@@ -84,7 +84,9 @@
   .hero h1{font-size:clamp(48px,7.4vw,96px);font-weight:400}
   .hero h1 em{font-style:normal;color:var(--forest-2)}
   .hero .role{font:500 15px/1.6 var(--sans);color:var(--muted);margin:28px 0 0;max-width:520px}
-  .hero .lede{font:300 clamp(20px,2.1vw,24px)/1.5 var(--serif);margin:28px 0 40px;max-width:560px}
+  .hero .lede{font:300 clamp(20px,2.1vw,24px)/1.5 var(--serif);margin:28px 0 26px;max-width:560px}
+  .hq{margin:0 0 40px;max-width:540px;padding:4px 0 4px 20px;border-left:2px solid var(--gold)}
+  .hq p{margin:0;font:italic 400 17px/1.6 var(--serif);color:var(--forest-2)}
   .btns{display:flex;gap:14px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:2px;font:600 14px/1 var(--sans);text-decoration:none;letter-spacing:.02em;transition:.25s;border:1.5px solid var(--forest)}
   .btn.primary{background:var(--forest);color:var(--paper)}
@@ -124,6 +126,8 @@
   /* Book feature */
   .research{background:var(--paper-2)}
   .book{display:grid;grid-template-columns:380px 1fr;gap:80px;align-items:center}
+  .coverwrap{position:relative;isolation:isolate}
+  .fihankra{position:absolute;z-index:-1;width:128%;height:auto;left:50%;top:-104px;transform:translateX(-50%);color:var(--gold);opacity:.32;pointer-events:none}
   .cover{aspect-ratio:2/3;background:var(--forest);color:var(--paper);padding:38px 32px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:24px 30px 60px -30px rgba(0,0,0,.55);transform:rotate(-2deg);transition:transform .5s}
   .cover:hover{transform:rotate(0) translateY(-6px)}
   .cover::after{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent)}
@@ -159,6 +163,18 @@
   .pub:hover a.read .arr{transform:translate(3px,-3px)}
 
   /* Public scholarship cards */
+  .talks h2{font-size:clamp(34px,4.2vw,52px);max-width:760px;margin-bottom:50px}
+  .tgroups{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:start}
+  .tgh{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin:0 0 6px}
+  .talk{display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:.25s}
+  .talk:hover b{color:var(--forest-2)}
+  .talk .ty{font:500 15px/1.5 var(--serif);color:var(--gold-ink)}
+  .talk b{display:block;font:500 19px/1.35 var(--serif);transition:.25s}
+  .talk small{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+  .talk .tw{display:inline-flex;align-items:center;gap:7px;font:600 13px/1.5 var(--sans);color:var(--forest);white-space:nowrap}
+  .tgroups > div:last-child .talk{grid-template-columns:1fr auto}
+  .tgroups > div:last-child .talk .ty{display:none}
+  @media (max-width:860px){.tgroups{grid-template-columns:1fr}.talk{grid-template-columns:44px 1fr}.talk .tw{grid-column:2}.tgroups > div:last-child .talk{grid-template-columns:1fr}.tgroups > div:last-child .talk .tw{grid-column:1}}
   .public{background:var(--forest);color:var(--paper);position:relative;overflow:hidden}
   .public .eyebrow{color:var(--gold)}
   .public h2{font-size:clamp(36px,4.4vw,54px);max-width:720px}
@@ -242,6 +258,7 @@
     .hero-grid,.about-grid,.book,.teach-grid,.contact-grid{grid-template-columns:1fr;gap:48px}
     .portrait{justify-self:center;max-width:340px;margin-left:18px}
     .book .cover{max-width:300px;margin:0 auto}
+    .fihankra{width:min(128%,380px);top:-80px}
     .kumase{margin-top:60px}.kgrid{grid-template-columns:1fr 1fr;gap:14px}.kgrid .wide{grid-column:1/-1;order:-1}.kgrid img{height:300px}.kgrid .wide img{height:auto;aspect-ratio:4/3}.kgrid figure:last-child{grid-column:1/-1}
     .awards{grid-template-columns:1fr 1fr}
     .strip .wrap{grid-template-columns:1fr 1fr}
@@ -287,6 +304,7 @@
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#public">Public Scholarship</a></li>
+      <li><a href="#talks">Talks</a></li>
       <li><a href="#teaching">Teaching</a></li>
       <li><a href="gallery.html">Gallery</a></li>
       <li><a href="cv.html">CV</a></li>
@@ -305,6 +323,7 @@
         <h1>Tony <em>Yeboah</em>, PhD</h1>
         <p class="role">Assistant Professor of African Art History and Africana Studies<br><a class="ln" href="https://liberalarts.tulane.edu/art" target="_blank" rel="noopener">Newcomb Art Department</a>, Tulane University</p>
         <p class="lede">His research centers on West Africa and the city of Kumase, capital of the Asante Kingdom in modern Ghana.</p>
+        <blockquote class="hq"><p>“Though fully restoring our former relationship with nature may be impossible, I do think that there are creative ways that we can keep those past memories alive.”</p></blockquote>
         <div class="btns">
           <a href="#research" class="btn primary">Explore his research <span aria-hidden="true">→</span></a>
           <a href="#contact" class="btn ghost">Get in touch</a>
@@ -354,13 +373,24 @@
   <!-- RESEARCH -->
   <section class="research" id="research">
     <div class="wrap book">
-      <div class="cover reveal">
+      <div class="coverwrap">
+        <svg class="fihankra" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <defs><mask id="fhk" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+            <path d="M3 3Q50 13 97 3Q87 50 97 97Q50 87 3 97Q13 50 3 3Z" fill="#fff"/>
+            <path d="M22 22Q50 26 78 22Q74 50 78 78Q50 74 22 78Q26 50 22 22Z" fill="#000"/>
+            <g stroke="#000" stroke-width="5.5" stroke-linecap="round"><path d="M0 0L18 18M100 0L82 18M100 100L82 82M0 100L18 82"/></g>
+            <g stroke="#fff" stroke-width="9.5" stroke-linecap="round"><path d="M21 21L31.5 31.5M79 21L68.5 31.5M79 79L68.5 68.5M21 79L31.5 68.5"/></g>
+          </mask></defs>
+          <rect width="100" height="100" fill="currentColor" mask="url(#fhk)"/>
+        </svg>
+        <div class="cover reveal">
         <div style="position:relative;z-index:1">
           <small>Book project</small>
           <div class="ctitle">African Forest <em>City</em></div>
           <p>Asante Ontology of Space in the Making of Kumase</p>
         </div>
         <div class="author">Tony Yeboah</div>
+      </div>
       </div>
       <div class="reveal">
         <div class="eyebrow">Research</div>
@@ -468,6 +498,36 @@
           <div><div class="outlet">OER Project</div><h3>Juneteenth: An African American Celebration with Global Significance</h3><p class="by">Tony Yeboah</p></div>
           <div class="meta"><span>2021 · Archived copy</span><span>Read <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></span></div>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TALKS & DOCUMENTARIES -->
+  <section class="talks" id="talks">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Talks &amp; Documentaries</div>
+        <h2>Invited talks and featured documentaries.</h2>
+      </div>
+      <div class="tgroups">
+        <div>
+          <h3 class="tgh">Invited talks</h3>
+          <a class="talk reveal" href="https://www.youtube.com/watch?v=J_dmECoCQ3I" target="_blank" rel="noopener">
+            <span class="ty">2023</span><span class="tb"><b>Kumase, the Capital City of Trees: Urban Design and Planning in West Africa, 1650–1874</b><small>Walter Rodney Seminar, Boston University African Studies Center</small></span><span class="tw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>Watch<span class="sr"> (opens in a new tab)</span></span>
+          </a>
+          <a class="talk reveal" href="https://www.youtube.com/watch?v=cIRBzK24Dmg" target="_blank" rel="noopener">
+            <span class="ty">2020</span><span class="tb"><b>Architecture and Politics in Africa: Making, Living and Imagining Identities through Buildings (Part 3)</b><small>African State Architecture research group, London</small></span><span class="tw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>Watch<span class="sr"> (opens in a new tab)</span></span>
+          </a>
+          <a class="talk reveal" href="https://arch.library.northwestern.edu/concern/generic_works/4b29b626c?locale=en" target="_blank" rel="noopener">
+            <span class="ty"></span><span class="tb"><b>Afrisem Conference presentation</b><small>Northwestern University</small></span><span class="tw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>View<span class="sr"> (opens in a new tab)</span></span>
+          </a>
+        </div>
+        <div>
+          <h3 class="tgh">Featured documentary</h3>
+          <a class="talk reveal" href="https://www.oerproject.com/OER-Materials/OER-Media/Videos/WHP-1750/Unit8/Resisting-Colonialism-Through-a-Ghanaian-Lens" target="_blank" rel="noopener">
+            <span class="ty"></span><span class="tb"><b>Resisting Colonialism Through a Ghanaian Lens</b><small>OER Project, Gates Ventures · World History Project 1750, Unit 8</small></span><span class="tw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>Watch<span class="sr"> (opens in a new tab)</span></span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
