@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; connect-src 'self' https://formspree.io; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'">
 <link rel="canonical" href="https://tonyyeboah.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f3b2d'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23c8932b' text-anchor='middle'%3ETY%3C/text%3E%3C/svg%3E">
 <title>Tony Yeboah, PhD | Historian of West African Architecture</title>
@@ -206,6 +206,12 @@
   form .note{font-size:13px;color:var(--muted);margin:14px 0 0;text-align:center}
   form .note a{color:var(--forest);font-weight:600}
   form .note button{font:600 13px/1 var(--sans);background:none;border:0;color:var(--clay);text-decoration:underline;cursor:pointer;padding:4px}
+  form .btn[disabled]{opacity:.6;cursor:wait}
+  form .note.err{color:var(--clay)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .sent{text-align:center;padding:30px 0}
+  .sent h3{font:500 28px/1.2 var(--serif);margin:0 0 10px;color:var(--forest)}
+  .sent p{color:var(--muted);margin:0}
 
   footer{background:var(--ink);color:rgba(246,241,231,.7);padding:46px 0;font-size:14px}
   footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -504,7 +510,8 @@
         <label for="e">Your email</label><input id="e" name="email" type="email" required autocomplete="email">
         <label for="r">Reason</label>
         <select id="r" name="reason"><option>Speaking invitation</option><option>Media or interview</option><option>Museum or education partnership</option><option>Research question</option><option>Other</option></select>
-        <label for="m">Message</label><textarea id="m" name="message" required></textarea>
+        <label for="m">Message</label><textarea id="m" name="message" required maxlength="5000"></textarea>
+        <div class="hp" aria-hidden="true"><label for="hpf">Leave this empty</label><input id="hpf" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <button class="btn primary" type="submit">Send message <span aria-hidden="true">→</span></button>
         <p class="note" id="fnote" aria-live="polite">Opens your email app with your message ready to send.</p>
       </form>
@@ -544,16 +551,36 @@
   // Reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  // Contact form -> email
-  document.getElementById('cform').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = e.target;
+  // Contact form: sends through Formspree when FORMSPREE_ID is set, otherwise opens the visitor's email app.
+  const FORMSPREE_ID = ''; // e.g. 'abcdwxyz' from https://formspree.io/f/abcdwxyz
+  const TO = 'tyeboah@tulane.edu';
+  const form = document.getElementById('cform'), note = document.getElementById('fnote'), sendBtn = form.querySelector('button[type=submit]');
+  if (FORMSPREE_ID) note.textContent = 'Your message goes straight to Tony’s inbox.';
+  const mailtoFallback = (f, msg) => {
     const subject = `${f.reason.value}: message from ${f.name.value}`;
     const body = `${f.message.value}\n\n${f.name.value}\n${f.email.value}`;
-    location.href = `mailto:tyeboah@tulane.edu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    const note = document.getElementById('fnote');
-    note.innerHTML = 'If your email app didn’t open, email <a href="mailto:tyeboah@tulane.edu">tyeboah@tulane.edu</a> directly. <button type="button" id="copyEmail">Copy address</button>';
-    document.getElementById('copyEmail').onclick = ev => { navigator.clipboard.writeText('tyeboah@tulane.edu').then(() => { ev.target.textContent = 'Copied'; }); };
+    location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    note.classList.toggle('err', !!msg);
+    note.innerHTML = (msg ? msg + ' ' : 'If your email app didn’t open, ') + `email <a href="mailto:${TO}">${TO}</a> directly. <button type="button" id="copyEmail">Copy address</button>`;
+    document.getElementById('copyEmail').onclick = ev => { navigator.clipboard.writeText(TO).then(() => { ev.target.textContent = 'Copied'; }); };
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target;
+    if (!FORMSPREE_ID) return mailtoFallback(f);
+    const data = new FormData(f);
+    data.append('_subject', `${f.reason.value}: message from ${f.name.value} (website)`);
+    data.append('_replyto', f.email.value);
+    sendBtn.disabled = true; note.classList.remove('err'); note.textContent = 'Sending…';
+    try {
+      const res = await fetch(`https://formspree.io/f/${encodeURIComponent(FORMSPREE_ID)}`, {method: 'POST', body: data, headers: {Accept: 'application/json'}});
+      if (!res.ok) throw new Error(res.status);
+      form.innerHTML = '<div class="sent" role="status" tabindex="-1"><h3>Thank you.</h3><p>Your message was sent to Tony. Any reply will go to the email you entered.</p></div>';
+      form.querySelector('.sent').focus();
+    } catch (err) {
+      sendBtn.disabled = false;
+      mailtoFallback(f, 'The message couldn’t be sent from this page, so your email app is opening instead. Or');
+    }
   });
 </script>
 </body>
