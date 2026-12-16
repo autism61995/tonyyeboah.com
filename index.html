@@ -552,7 +552,7 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   // Contact form: sends through Formspree when FORMSPREE_ID is set, otherwise opens the visitor's email app.
-  const FORMSPREE_ID = ''; // e.g. 'abcdwxyz' from https://formspree.io/f/abcdwxyz
+  const FORMSPREE_ID = 'mdezdpng'; // e.g. 'abcdwxyz' from https://formspree.io/f/abcdwxyz
   const TO = 'tyeboah@tulane.edu';
   const form = document.getElementById('cform'), note = document.getElementById('fnote'), sendBtn = form.querySelector('button[type=submit]');
   if (FORMSPREE_ID) note.textContent = 'Your message goes straight to Tony’s inbox.';
