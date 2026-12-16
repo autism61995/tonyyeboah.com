@@ -6,16 +6,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; connect-src 'self' https://formspree.io; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'">
 <link rel="canonical" href="https://tonyyeboah.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f3b2d'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23c8932b' text-anchor='middle'%3ETY%3C/text%3E%3C/svg%3E">
-<title>Tony Yeboah, PhD | Historian of West African Architecture</title>
-<meta name="description" content="Tony Yeboah, PhD, is Assistant Professor of African Art History and Africana Studies at Tulane University and a historian of West African architecture and Kumase.">
+<title>Tony Yeboah, PhD | Historian of Architecture and the Built Environment</title>
+<meta name="description" content="Tony Yeboah, PhD, is Assistant Professor of African Art History and Africana Studies at Tulane University and a historian of architecture and the built environment whose research centers on Kumase, Ghana.">
 <meta property="og:title" content="Tony Yeboah, PhD">
-<meta property="og:description" content="Historian of West African architecture and the built environment. Tulane University.">
+<meta property="og:description" content="Historian of architecture and the built environment. Tulane University.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://tonyyeboah.com/">
 <meta property="og:image" content="https://tonyyeboah.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tony Yeboah, PhD, historian of West African architecture, Tulane University">
+<meta property="og:image:alt" content="Tony Yeboah, PhD, historian of architecture and the built environment, Tulane University">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
   "jobTitle": "Assistant Professor of African Art History and Africana Studies",
   "affiliation": {"@type": "CollegeOrUniversity", "name": "Tulane University"},
   "alumniOf": {"@type": "CollegeOrUniversity", "name": "Yale University"},
-  "email": "mailto:tyeboah@tulane.edu",
+  "email": "mailto:tonyyeboa@gmail.com",
   "knowsAbout": ["African architecture", "West African history", "Kumase", "Asante Kingdom", "Urban history", "African art"],
   "sameAs": ["https://liberalarts.tulane.edu/art/people/faculty-staff/tony-yeboah"]
 }
@@ -82,7 +82,7 @@
   .hero{padding:80px 0 110px;position:relative;overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:72px;align-items:center}
   .hero h1{font-size:clamp(48px,7.4vw,96px);font-weight:400}
-  .hero h1 em{font-style:italic;color:var(--forest-2)}
+  .hero h1 em{font-style:normal;color:var(--forest-2)}
   .hero .role{font:500 15px/1.6 var(--sans);color:var(--muted);margin:28px 0 0;max-width:520px}
   .hero .lede{font:300 clamp(20px,2.1vw,24px)/1.5 var(--serif);margin:28px 0 40px;max-width:560px}
   .btns{display:flex;gap:14px;flex-wrap:wrap}
@@ -186,6 +186,17 @@
   .award{background:var(--paper);padding:30px;border-top:3px solid var(--gold)}
   .award h3{font-size:20px;font-weight:500;line-height:1.3;margin-bottom:10px}
   .award p{margin:0;color:var(--muted);font-size:15px}
+  .rgroups{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .rgroup{background:var(--paper);padding:34px 34px 20px;border-top:3px solid var(--gold)}
+  .rgroup h3{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin-bottom:18px}
+  .rgroup ul{list-style:none;margin:0;padding:0}
+  .rgroup li{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+  .rgroup li:first-child{border-top:0}
+  .rgroup .ry{font:500 15px/1.5 var(--serif);color:var(--gold-ink)}
+  .rgroup b{display:block;font:500 17px/1.4 var(--serif)}
+  .rgroup small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+  .rmore{margin:26px 0 0;font-size:15px}
+  @media (max-width:860px){.rgroups{grid-template-columns:1fr}}
 
   /* Contact */
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
@@ -216,6 +227,7 @@
   footer{background:var(--ink);color:rgba(246,241,231,.7);padding:46px 0;font-size:14px}
   footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   footer a{text-decoration:none}footer a:hover{color:var(--gold)}
+  footer a.ccp{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 
   /* Reveal */
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -289,10 +301,10 @@
     <svg class="motif" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#1f3b2d" stroke-width="6"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="60"/><path d="M100 10v180M10 100h180M36 36l128 128M164 36L36 164"/><circle cx="100" cy="100" r="22" fill="#1f3b2d"/></g></svg>
     <div class="wrap hero-grid">
       <div class="reveal">
-        <div class="eyebrow">Historian · Architecture · West Africa</div>
+        <div class="eyebrow">Historian of architecture and the built environment</div>
         <h1>Tony <em>Yeboah</em>, PhD</h1>
         <p class="role">Assistant Professor of African Art History and Africana Studies<br><a class="ln" href="https://liberalarts.tulane.edu/art" target="_blank" rel="noopener">Newcomb Art Department</a>, Tulane University</p>
-        <p class="lede">Historian of the architecture and built environment of West Africa, with research centered on Kumase, capital of the Asante Kingdom in modern Ghana.</p>
+        <p class="lede">His research centers on West Africa and the city of Kumase, capital of the Asante Kingdom in modern Ghana.</p>
         <div class="btns">
           <a href="#research" class="btn primary">Explore his research <span aria-hidden="true">→</span></a>
           <a href="#contact" class="btn ghost">Get in touch</a>
@@ -305,16 +317,15 @@
           <img src="headshot.webp" alt="Portrait of Tony Yeboah" width="800" height="600" onerror="this.closest('.frame').classList.add('noimg');this.remove()">
           <div class="mono" aria-hidden="true">TY</div>
         </div>
-        <div class="tag"><strong>Ph.D., Yale University</strong>African History</div>
       </div>
     </div>
   </section>
 
   <div class="strip">
     <div class="wrap">
-      <div class="item"><b>Kumase</b><small>Research focus, Asante, Ghana</small></div>
-      <div class="item"><b>1650–now</b><small>Span of the book project</small></div>
-      <div class="item"><b>Yale</b><small>Doctoral training, African History</small></div>
+      <div class="item"><b>Kumase<br>Asante, Ghana</b><small>Research focus</small></div>
+      <div class="item"><b>1680–now</b><small>Span of the book project</small></div>
+      <div class="item"><b>Yale</b><small>PhD, History</small></div>
       <div class="item"><b>Tulane</b><small>African Art History &amp; Africana Studies</small></div>
     </div>
   </div>
@@ -328,13 +339,13 @@
       </div>
       <div class="body reveal">
         <p>Tony Yeboah is an expert on the histories of architecture and the built environment of West Africa. His research centers on the city of Kumase, capital of the Asante Kingdom in modern Ghana, where he was born and raised.</p>
-        <p>He received his doctoral training in African history at <a class="ln" href="https://history.yale.edu/" target="_blank" rel="noopener">Yale University</a>, where he also served as coordinator for the Council on African Studies Working Group and Community Engagement. Today he teaches art history and <a class="ln" href="https://liberalarts.tulane.edu/africana-studies" target="_blank" rel="noopener">Africana studies</a> in the <a class="ln" href="https://liberalarts.tulane.edu/art" target="_blank" rel="noopener">Newcomb Art Department</a> at Tulane University in New Orleans.</p>
+        <p>He received his doctoral training in history at <a class="ln" href="https://history.yale.edu/" target="_blank" rel="noopener">Yale University</a>, where he also served as coordinator for the Council on African Studies Working Group and Community Engagement. Today he teaches art history and <a class="ln" href="https://liberalarts.tulane.edu/africana-studies" target="_blank" rel="noopener">Africana studies</a> in the <a class="ln" href="https://liberalarts.tulane.edu/art" target="_blank" rel="noopener">Newcomb Art Department</a> at Tulane University in New Orleans.</p>
         <p>Tony is an active public scholar. He has written for popular outlets and worked with institutions such as the <a class="ln" href="https://www.wallacecollection.org/" target="_blank" rel="noopener">Wallace Collection</a> in London to bring African art and architecture to audiences beyond the academy. He is also a contributor to the <a class="ln" href="https://www.oerproject.com/" target="_blank" rel="noopener">OER Project</a>.</p>
         <dl class="facts">
           <div><dt>Position</dt><dd>Assistant Professor, Tulane University</dd></div>
-          <div><dt>Education</dt><dd>Ph.D., African History, Yale</dd></div>
+          <div><dt>Education</dt><dd>PhD, History, Yale University</dd></div>
           <div><dt>Fields</dt><dd>African art, architecture &amp; urban history</dd></div>
-          <div><dt>Office</dt><dd><a class="ln" href="https://www.google.com/maps/search/?api=1&amp;query=Woldenberg+Art+Center%2C+6823+St.+Charles+Ave%2C+New+Orleans%2C+LA+70118" target="_blank" rel="noopener" aria-label="Room 203C, Woldenberg Art Center, on Google Maps (opens in a new tab)">203C Woldenberg Art Center</a></dd></div>
+          <div><dt>Office</dt><dd><a class="ln" href="https://www.google.com/maps/search/?api=1&amp;query=Woldenberg+Art+Center%2C+6823+St.+Charles+Ave%2C+New+Orleans%2C+LA+70118" target="_blank" rel="noopener" aria-label="Room 209C, Woldenberg Art Center, on Google Maps (opens in a new tab)">209C Woldenberg Art Center</a></dd></div>
         </dl>
       </div>
     </div>
@@ -346,8 +357,8 @@
       <div class="cover reveal">
         <div style="position:relative;z-index:1">
           <small>Book project</small>
-          <div class="ctitle">The Capital City of <em>Trees</em></div>
-          <p>West African Ontology of Space in the Making of Kumase, <span style="white-space:nowrap">1650–present</span></p>
+          <div class="ctitle">African Forest <em>City</em></div>
+          <p>Asante Ontology of Space in the Making of Kumase</p>
         </div>
         <div class="author">Tony Yeboah</div>
       </div>
@@ -355,7 +366,7 @@
         <div class="eyebrow">Research</div>
         <h2>Rethinking the “garden city” of West Africa.</h2>
         <p>Since British colonial rule in the nineteenth century, Kumase has been known as the “garden city” of West Africa, a label borrowed from a European plan that arranged communities around greenbelts. That name gives the false impression that the city was shaped from the top down by colonial planners.</p>
-        <p><em>The Capital City of Trees</em> tells a different story. It shows how respect for nature and Asante social values inspired the design, planning and building of Kumase long before colonial rule, and how that local inventiveness laid the foundation for the city's later growth.</p>
+        <p><em>African Forest City</em> tells a different story. It shows how respect for nature and Asante social values inspired the design, planning and building of Kumase long before colonial rule, and how that local inventiveness laid the foundation for the city's later growth.</p>
         <div class="themes">
           <span>Asante Kingdom</span><span>Vernacular planning</span><span>Architecture &amp; metaphysics</span><span>Colonial &amp; postcolonial cities</span><span>Urban history</span>
         </div>
@@ -482,12 +493,34 @@
   <!-- RECOGNITION -->
   <section class="recog" id="recognition">
     <div class="wrap">
-      <div class="reveal"><div class="eyebrow">Fellowships &amp; Support</div><h2>Recognition</h2></div>
-      <div class="awards">
-        <div class="award reveal"><h3>International Dissertation Research Fellowship</h3><p>Social Science Research Council</p></div>
-        <div class="award reveal"><h3>MacMillan Center &amp; Council on African Studies</h3><p>Research funding, Yale University</p></div>
-        <div class="award reveal"><h3>Center for the Study of Race, Indigeneity &amp; Transnational Migration</h3><p>Research funding, Yale University</p></div>
+      <div class="reveal"><div class="eyebrow">Fellowships &amp; Awards</div><h2>Recognition</h2></div>
+      <div class="rgroups">
+        <div class="rgroup reveal">
+          <h3>External institutions</h3>
+          <ul>
+            <li><span class="ry">2025</span><span><b>Sylvia Ardyn Boone Prize for the Best Dissertation in African or African-American Art</b></span></li>
+            <li><span class="ry">2024</span><span><b>The Mellon Crossroads Cohort Grant</b></span></li>
+            <li><span class="ry">2024</span><span><b>Honorable Mention, Graduate Student Paper Prize</b><small>African Studies Association</small></span></li>
+            <li><span class="ry">2023</span><span><b>Pipeline for Emerging African Studies Scholars</b><small><i>African Studies Review</i></small></span></li>
+            <li><span class="ry">2021</span><span><b>Mellon International Dissertation Research Fellowship</b><small>Social Science Research Council (SSRC-IDRF)</small></span></li>
+            <li><span class="ry">2018</span><span><b>Visiting Scholar</b><small>Max Planck Institute for Social Anthropology, Halle/Saale, Germany</small></span></li>
+          </ul>
+        </div>
+        <div class="rgroup reveal">
+          <h3>Academic institutions</h3>
+          <ul>
+            <li><span class="ry">2026</span><span><b>Lurcy Grant Award</b><small>Tulane University</small></span></li>
+            <li><span class="ry">2023</span><span><b>Council on African Studies Graduate Student Conference/Research Award</b><small>Yale University</small></span></li>
+            <li><span class="ry">2023</span><span><b>MacMillan Center International Conference Travel Grant</b><small>Yale University</small></span></li>
+            <li><span class="ry">2023</span><span><b>Graduate School Writing-in-Residence Dissertation Grant</b><small>Yale University</small></span></li>
+            <li><span class="ry">2022</span><span><b>MacMillan International Dissertation Research Fellowship</b><small>Yale University</small></span></li>
+            <li><span class="ry">2021</span><span><b>Lindsay Fellowship for Research in Africa</b><small>Yale University</small></span></li>
+            <li><span class="ry">2021</span><span><b>MacMillan Center Pre-dissertation Research Fellowship</b><small>Yale University</small></span></li>
+            <li><span class="ry">2019</span><span><b>Race, Indigeneity, and Transnational Migration Research and Conference Travel Award</b><small>Yale University</small></span></li>
+          </ul>
+        </div>
       </div>
+      <p class="rmore reveal"><a class="ln" href="cv.html#honors">All fellowships and awards in the CV →</a></p>
     </div>
   </section>
 
@@ -499,10 +532,10 @@
         <h2>Get in <em>touch.</em></h2>
         <p class="intro">To reach Tony Yeboah, email him or use the form below.</p>
         <div class="info">
-          <a href="mailto:tyeboah@tulane.edu"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small>tyeboah@tulane.edu</span></a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Woldenberg+Art+Center%2C+6823+St.+Charles+Ave%2C+New+Orleans%2C+LA+70118" target="_blank" rel="noopener" aria-label="Office: Room 203C, Woldenberg Art Center, 6823 St. Charles Ave. Open in Google Maps (new tab)"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small>Office · Map ↗</small>203C Woldenberg Art Center<br>6823 St. Charles Ave., New Orleans, LA 70118</span></a>
+          <a href="mailto:tonyyeboa@gmail.com"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small>tonyyeboa@gmail.com</span></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Woldenberg+Art+Center%2C+6823+St.+Charles+Ave%2C+New+Orleans%2C+LA+70118" target="_blank" rel="noopener" aria-label="Office: Room 209C, Woldenberg Art Center, 6823 St. Charles Ave. Open in Google Maps (new tab)"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small>Office · Map ↗</small>209C Woldenberg Art Center<br>6823 St. Charles Ave., New Orleans, LA 70118</span></a>
           <a href="https://liberalarts.tulane.edu/art/people/faculty-staff/tony-yeboah" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10 12 5l9 5-9 5-9-5z"/><path d="M7 12v4c2.5 2 7.5 2 10 0v-4"/></svg></span><span><small>Faculty profile</small>Tulane School of Liberal Arts ↗</span></a>
-          <a href="cv.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span><small>Curriculum vitae</small>Full CV, online or as a PDF</span></a>
+          <a href="cv.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span><small>Curriculum vitae</small>Full CV</span></a>
         </div>
       </div>
       <form class="reveal" id="cform">
@@ -523,6 +556,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Tony Yeboah. All rights reserved.</span>
+    <span>Made by <a href="https://crescentcitypages.com/" target="_blank" rel="noopener" class="ccp">crescentcitypages.com</a></span>
     <span><a href="#home">Back to top ↑</a></span>
   </div>
 </footer>
@@ -553,7 +587,7 @@
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   // Contact form: sends through Formspree when FORMSPREE_ID is set, otherwise opens the visitor's email app.
   const FORMSPREE_ID = 'mdezdpng'; // e.g. 'abcdwxyz' from https://formspree.io/f/abcdwxyz
-  const TO = 'tyeboah@tulane.edu';
+  const TO = 'tonyyeboa@gmail.com';
   const form = document.getElementById('cform'), note = document.getElementById('fnote'), sendBtn = form.querySelector('button[type=submit]');
   if (FORMSPREE_ID) note.textContent = 'Your message goes straight to Tony’s inbox.';
   const mailtoFallback = (f, msg) => {
