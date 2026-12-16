@@ -110,6 +110,10 @@
   .strip div.item:first-child{border-left:0}
   .strip b{display:block;font:400 34px/1 var(--serif);color:var(--gold);margin-bottom:10px}
   .strip small{font-size:13px;opacity:.8;letter-spacing:.02em}
+  /* "Kumase, Asante" always stays on one line: the text shrinks to fit its box on any screen */
+  .strip .nw{white-space:nowrap}
+  .strip div.item{container-type:inline-size}
+  .strip b.fit{font-size:min(34px,calc(100cqi / 7.7))}
 
   /* About */
   .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
@@ -289,6 +293,7 @@
     .strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
     .strip div.item{padding:26px 14px}
     .strip b{font-size:clamp(20px,6.5vw,28px)}
+    .strip b.fit{font-size:min(28px,calc(100cqi / 7.7))}
   }
 </style>
 </head>
@@ -340,7 +345,7 @@
 
   <div class="strip">
     <div class="wrap">
-      <div class="item"><b>Kumase<br>Asante, Ghana</b><small>Research focus</small></div>
+      <div class="item"><b class="fit"><span class="nw">Kumase, Asante</span><br>Ghana</b><small>Research focus</small></div>
       <div class="item"><b>1680–now</b><small>Span of the book project</small></div>
       <div class="item"><b>Yale</b><small>PhD, History</small></div>
       <div class="item"><b>Tulane</b><small>African Art History &amp; Africana Studies</small></div>
