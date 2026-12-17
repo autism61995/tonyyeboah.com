@@ -81,7 +81,9 @@
   /* Hero */
   .hero{padding:80px 0 110px;position:relative;overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:72px;align-items:center}
-  .hero h1{font-size:clamp(48px,7.4vw,96px);font-weight:400}
+  .hero h1{font-size:clamp(36px,7.4vw,96px);font-weight:400;white-space:nowrap}
+  @media (min-width:961px){.hero h1{font-size:min(6.2vw,80px)}}
+  @media (max-width:520px){.hero h1{font-size:min(48px,11.2vw)}}
   .hero h1 em{font-style:normal;color:var(--forest-2)}
   .hero .role{font:500 15px/1.6 var(--sans);color:var(--muted);margin:28px 0 0;max-width:520px}
   .hero .lede{font:300 clamp(20px,2.1vw,24px)/1.5 var(--serif);margin:28px 0 26px;max-width:560px}
@@ -131,7 +133,7 @@
   .research{background:var(--paper-2)}
   .book{display:grid;grid-template-columns:380px 1fr;gap:80px;align-items:center}
   .coverwrap{position:relative;isolation:isolate}
-  .fihankra{position:absolute;z-index:-1;width:128%;height:auto;left:50%;top:-104px;transform:translateX(-50%);color:var(--gold);opacity:.32;pointer-events:none}
+  .fihankra{display:block;width:42%;height:auto;margin:0 auto;color:var(--gold-lt);opacity:.9;position:relative;z-index:1}
   .cover{aspect-ratio:2/3;background:var(--forest);color:var(--paper);padding:38px 32px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:24px 30px 60px -30px rgba(0,0,0,.55);transform:rotate(-2deg);transition:transform .5s}
   .cover:hover{transform:rotate(0) translateY(-6px)}
   .cover::after{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent)}
@@ -262,7 +264,6 @@
     .hero-grid,.about-grid,.book,.teach-grid,.contact-grid{grid-template-columns:1fr;gap:48px}
     .portrait{justify-self:center;max-width:340px;margin-left:18px}
     .book .cover{max-width:300px;margin:0 auto}
-    .fihankra{width:min(128%,380px);top:-80px}
     .kumase{margin-top:60px}.kgrid{grid-template-columns:1fr 1fr;gap:14px}.kgrid .wide{grid-column:1/-1;order:-1}.kgrid img{height:300px}.kgrid .wide img{height:auto;aspect-ratio:4/3}.kgrid figure:last-child{grid-column:1/-1}
     .awards{grid-template-columns:1fr 1fr}
     .strip .wrap{grid-template-columns:1fr 1fr}
@@ -323,7 +324,7 @@
     <svg class="motif" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#1f3b2d" stroke-width="6"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="60"/><path d="M100 10v180M10 100h180M36 36l128 128M164 36L36 164"/><circle cx="100" cy="100" r="22" fill="#1f3b2d"/></g></svg>
     <div class="wrap hero-grid">
       <div class="reveal">
-        <div class="eyebrow">Historian of architecture and the built environment</div>
+        <div class="eyebrow">A historian of architecture and the built environment.</div>
         <h1>Tony <em>Yeboah</em>, PhD</h1>
         <p class="role">Assistant Professor of African Art History and Africana Studies<br><a class="ln" href="https://liberalarts.tulane.edu/art" target="_blank" rel="noopener">Newcomb Art Department</a>, Tulane University</p>
         <p class="lede">His research centers on West Africa and the city of Kumase, capital of the Asante Kingdom in modern Ghana.</p>
@@ -377,6 +378,12 @@
   <section class="research" id="research">
     <div class="wrap book">
       <div class="coverwrap">
+        <div class="cover reveal">
+        <div style="position:relative;z-index:1">
+          <small>Book project</small>
+          <div class="ctitle">African Forest <em>City</em></div>
+          <p>Asante Ontology of Space in the Making of Kumase</p>
+        </div>
         <svg class="fihankra" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
           <defs><mask id="fhk" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
             <path d="M3 3Q50 13 97 3Q87 50 97 97Q50 87 3 97Q13 50 3 3Z" fill="#fff"/>
@@ -386,12 +393,6 @@
           </mask></defs>
           <rect width="100" height="100" fill="currentColor" mask="url(#fhk)"/>
         </svg>
-        <div class="cover reveal">
-        <div style="position:relative;z-index:1">
-          <small>Book project</small>
-          <div class="ctitle">African Forest <em>City</em></div>
-          <p>Asante Ontology of Space in the Making of Kumase</p>
-        </div>
         <div class="author">Tony Yeboah</div>
       </div>
       </div>
